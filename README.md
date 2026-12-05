@@ -166,6 +166,29 @@ Both POST requests require a non-blank `learnerId`. A missing or blank value ret
 - Duplicate enrollments are rejected with status `DUPLICATE`.
 - The waitlist is FIFO. If an ineligible learner reaches the front during promotion, that learner is removed from the queue and skipped; promotion continues to the next eligible learner.
 
+## Endpoint screenshots
+
+Screenshots are captured from Postman and Swagger UI against the local service at `http://localhost:8081`.
+
+### Enrollment: `POST /api/course/enroll`
+
+- [L1 enrolled](docs/screenshots/01-enroll-l1-success.png)
+- [L2 enrolled](docs/screenshots/02-enroll-l2-success.png)
+- [L3 added to the waitlist](docs/screenshots/03-enroll-l3-waitlisted.png)
+- [Duplicate enrollment rejected](docs/screenshots/04-enroll-l3-duplicate.png)
+- [L4 rejected for missing prerequisite](docs/screenshots/06-enroll-l4-prerequisite-rejected.png)
+- [Unknown learner not found](docs/screenshots/10-enroll-l5-not-found.png)
+
+### Drop: `POST /api/course/drop`
+
+- [Drop request](docs/screenshots/07-drop-request.png)
+- [L1 dropped successfully](docs/screenshots/08-drop-l1-success.png)
+
+### Course status: `GET /api/course/status`
+
+- [Status with a learner on the waitlist](docs/screenshots/05-course-status-with-waitlist.png)
+- [Status after waitlist promotion](docs/screenshots/09-course-status-after-promotion.png)
+
 ## Project documents
 
 - [Design specification](docs/DESIGN_SPEC.md)
