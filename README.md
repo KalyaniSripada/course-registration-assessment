@@ -5,7 +5,7 @@ A Spring Boot REST API for enrolling learners in a course, maintaining a FIFO wa
 ## Requirements
 
 - Java 17
-- Maven
+- Maven, or use the included Maven Wrapper (`mvnw` / `mvnw.cmd`)
 
 ## Run
 
@@ -15,12 +15,24 @@ From the project root:
 mvn spring-boot:run
 ```
 
+On Windows, the wrapper can be used instead:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
 The service listens on `http://localhost:8081`.
 
 ## Test
 
 ```bash
-mvn test
+mvn clean test
+```
+
+On Windows, run the same clean test build with the wrapper:
+
+```powershell
+.\mvnw.cmd clean test
 ```
 
 ## API
@@ -152,4 +164,11 @@ Both POST requests require a non-blank `learnerId`. A missing or blank value ret
 - Learners `L1`, `L2`, and `L3` have completed the prerequisite; `L4` has not.
 - Enrolling `L4` returns status `REJECTED` with message `Prerequisite not satisfied`.
 - Duplicate enrollments are rejected with status `DUPLICATE`.
-- Waitlist order is FIFO. Ineligible waitlisted learners are skipped during promotion.
+- The waitlist is FIFO. If an ineligible learner reaches the front during promotion, that learner is removed from the queue and skipped; promotion continues to the next eligible learner.
+
+## Project documents
+
+- [Design specification](docs/DESIGN_SPEC.md)
+- [AI usage record](docs/AI_USAGE_RECORD.md)
+- [Limitations](docs/LIMITATIONS.md)
+- [Scope scorecard](docs/Course-Registration-Rubric-Score.md)
