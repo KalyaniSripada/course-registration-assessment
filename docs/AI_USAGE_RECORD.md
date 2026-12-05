@@ -14,6 +14,12 @@
 - Accepted with edits: the concurrency tests now release ready workers together, wait for each future, and shut down executors in `finally`. A second test reads status snapshots while enrollment/drop mutations run and checks capacity and disjoint enrollment/waitlist membership.
 - No frontend, catalog, payment, identity, persistence, or deployment work was added because it is outside the task scope.
 
+### Suggestions rejected
+
+No AI suggestions were accepted without review.
+
+Suggestions that would have expanded the solution beyond the stated scope (database persistence, learner management APIs, notifications, frontend, or multi-course support) were intentionally not implemented because they were outside the bounded feature requested by the assessment.
+
 ### Files and decisions informed
 
 - `EnrollmentService.java`: serialized status snapshots in addition to state mutations.

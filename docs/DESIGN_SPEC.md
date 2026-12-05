@@ -4,6 +4,24 @@
 
 Provide a REST API for enrolling learners in one course offering, dropping an enrollment, inspecting course status, and maintaining a FIFO waitlist.
 
+## Service boundary
+
+The service is responsible for:
+
+- Enrolling learners into the configured course offering.
+- Managing waitlist entries.
+- Promoting waitlisted learners when a seat becomes available.
+- Validating prerequisite completion.
+- Preventing duplicate enrollment requests.
+
+The service is not responsible for:
+
+- Learner creation or management.
+- Course creation or catalog management.
+- Authentication or authorization.
+- Notifications.
+- Persistence beyond the application runtime.
+
 ## Application structure
 
 - `controller`: exposes the course registration and health endpoints.
@@ -44,7 +62,43 @@ Enrollment and drop operations return an `EnrollmentResponse` containing `learne
 
 ## Invariants
 
-- The number of enrolled learners does not exceed course capacity.
-- A learner is not simultaneously enrolled and waitlisted.
-- Waitlist promotion follows queue order, skipping candidates who are no longer eligible.
-- A status response snapshots enrolled and waitlisted learners while holding the same service lock as mutations.
+- The enrolled learner count never exceeds course capacity.
+- A learner may appear only once across enrollment and waitlist state.
+- A learner cannot be simultaneously enrolled and waitlisted.
+- Waitlist order is FIFO.
+- Promotion occurs only when capacity becomes available. Candidates who are ineligible or missing are removed and skipped until an eligible candidate is found or the queue is empty.
+- Status responses snapshot enrolled and waitlisted learners while holding the same service lock as mutations.
+
+## Concurrency strategy
+
+Enrollment, drop, and status snapshot operations use a `ReentrantLock`.
+
+The lock ensures:
+
+- Capacity checks and updates are atomic.
+- Waitlist promotion is performed safely.
+- Concurrent enrollment requests cannot exceed course capacity.
+- Enrollment and waitlist collections remain consistent within a single application instance.
+
+The lock does not coordinate multiple application instances or JVMs.
+
+## Tradeoffs
+
+### Advantages
+
+- Simple implementation that is easy to understand and test.
+- Fast execution using in-memory storage.
+
+### Limitations
+
+- State is not persisted between application restarts.
+- Only one course offering is supported.
+- The design is intended for a single JVM deployment.
+- Learner records are seeded as sample data for testing.
+
+### Future enhancements
+
+- Database persistence using JPA.
+- Support for multiple courses.
+- Authentication and authorization.
+- A distributed locking strategy for multi-instance deployments.
