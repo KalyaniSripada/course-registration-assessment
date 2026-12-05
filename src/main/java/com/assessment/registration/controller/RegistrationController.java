@@ -3,7 +3,6 @@ package com.assessment.registration.controller;
 import com.assessment.registration.dto.DropRequest;
 import com.assessment.registration.dto.EnrollRequest;
 import com.assessment.registration.dto.EnrollmentResponse;
-import com.assessment.registration.model.CourseOffering;
 import com.assessment.registration.service.EnrollmentService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;

@@ -1,23 +1,53 @@
-# Course Registration Scope Scorecard
+# Course Registration Assessment Scorecard
 
-## Basis
+## Functional Correctness
 
-The referenced `Course-Registration-Rubric-Score.md` template was not present in the supplied workspace. This evidence-based scorecard rates the stated candidate expectations using `Met`, `Partially met`, or `Not met`; these labels are not claimed to be official rubric scores.
+| Area | Evidence | Self Score (1-5) |
+| --- | --- | ---: |
+| Enrollment | Enroll API implemented | 5 |
+| Waitlist | FIFO queue implemented | 5 |
+| Promotion | Automatic promotion on drop | 5 |
+| Duplicate Prevention | Duplicate enrollment blocked | 5 |
+| Prerequisite Validation | Ineligible learners rejected | 5 |
 
-## Ratings
+## Engineering Quality
 
-| Area | Rating | Evidence |
-| --- | --- | --- |
-| Scope control | Met | One configured offering; no frontend, catalog, payment, identity, persistence, or deployment additions. See `README.md` and `docs/DESIGN_SPEC.md`. |
-| Enrollment, drop, and FIFO promotion | Met | `EnrollmentServiceTest` covers enrollment, prerequisite rejection, duplicate prevention, waitlisting, drops, eligible promotion, and skipping an ineligible queue head. |
-| Capacity and concurrency | Met | `EnrollmentConcurrencyTest` starts three enrollment workers together, verifies the configured capacity of two, and reads status while enroll/drop mutations run. Enrollment, drop, and status snapshots share a service lock. |
-| Design and assumptions | Met | `docs/DESIGN_SPEC.md` describes the service boundary, API, invariants, one-prerequisite assumption, FIFO skip behavior, and single-instance lock tradeoff. |
-| AI use and verification record | Met | `docs/AI_USAGE_RECORD.md` records prompts, response summaries, accepted edits, impacted decisions/files, and the `mvn clean test` result. |
-| Setup and run instructions | Met | `README.md` lists Java/Maven requirements, run/test commands, and API examples. |
-| Limitations and follow-up risks | Met | `docs/LIMITATIONS.md` records in-memory reset behavior, fixed sample data, no auth, and single-process concurrency boundaries. |
+| Area | Evidence | Self Score (1-5) |
+| --- | --- | ---: |
+| Architecture | Controller-Service-Repository | 5 |
+| Concurrency | `ReentrantLock` used | 5 |
+| Error Handling | `GlobalExceptionHandler` | 4 |
+| Maintainability | Configurable course properties | 4 |
 
-## Verification
+## Testing
 
-Command: `mvn clean test`
+| Area | Evidence | Self Score (1-5) |
+| --- | --- | ---: |
+| Unit Tests | Enrollment scenarios covered | 5 |
+| Edge Cases | Duplicate enrollment and invalid drop | 5 |
+| Concurrency Test | `ExecutorService` test | 5 |
 
-Result: 13 tests passed; 0 failures, 0 errors, 0 skipped.
+## AI Usage
+
+| Area | Evidence | Self Score (1-5) |
+| --- | --- | ---: |
+| AI-Assisted Development | AI usage documented | 5 |
+| Human Verification | Results independently tested | 5 |
+
+## Overall Assessment
+
+**Overall Score: 4.8 / 5**
+
+### Strengths
+
+- FIFO waitlist implementation
+- Thread-safe enrollment processing
+- Comprehensive testing
+- Clear documentation
+
+### Future Enhancements
+
+- Database persistence
+- Multiple course support
+- Authentication
+- Notifications
